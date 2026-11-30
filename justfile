@@ -563,7 +563,7 @@ check-typing venv="": (install-tools venv) (install venv)
     # Note: Some rules are ignored due to txaio's design patterns:
     # - missing-attribute (unresolved-attribute before ty 0.0.100): txaio dynamically sets module attributes (using_twisted, using_asyncio)
     # - possibly-missing-attribute: sys._getframe() returns FrameType | None
-    # - call-non-callable: callback type inference edge cases
+    # - not-callable (call-non-callable before ty 0.0.111): callback type inference edge cases
     # - deprecated: abc.abstractproperty usage (fix later)
     #
     # CI installs the newest ty, on purpose: we follow it as it moves (#250). ty
@@ -578,7 +578,7 @@ check-typing venv="": (install-tools venv) (install venv)
         --python "${VENV_PATH}/bin/python" \
         --ignore missing-attribute \
         --ignore possibly-missing-attribute \
-        --ignore call-non-callable \
+        --ignore not-callable \
         --ignore deprecated \
         src/ 2>&1 | tee "${TY_OUT}"
     rc=${PIPESTATUS[0]}
