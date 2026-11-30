@@ -8,13 +8,16 @@ This document contains a reverse-chronological list of changes to txaio.
     For detailed release information including wheels and artifacts,
     see :doc:`releases`.
 
-Unreleased
-----------
+26.11.1
+-------
 
 **Other**
 
 * Adopt the contribution workflow shared by all WAMP projects: ``CONTRIBUTING.md``, the pull request template and ``.audit/README.md`` are deployed byte-identically from wamp-cicd (GitHub issue first, red → green tests, AI-assistance disclosure) and kept in sync by a CI drift check; project-specific notes moved to a new ``DEVELOPMENT.md``. ``.cicd`` and ``.ai`` are pinned to the same commits across the WAMP fleet, and the shared workflow recipes (``just where``, ``new-branch``, ``publish``, ``land``) are imported; the release meta-recipe ``publish`` is renamed ``publish-release`` (#227)
 * Add ``ruff check --select ANN,UP,TCH`` (annotation presence, ``pyupgrade`` modern syntax, ``TYPE_CHECKING`` imports) to the ``just check-typing`` recipe, matching autobahn-python's setup, so annotation/style regressions are caught in the ``quality-checks`` CI job. The ``ANN``/``TC`` ignores track the existing typing gaps in ``src/txaio/`` to be removed as typing coverage improves (#214); all other ``UP``/``TC`` rules are enforced immediately, and the fixes this surfaced in ``src/txaio/`` — modernizing ``str.format()`` calls to f-strings, dropping explicit ``object`` base classes and ``super()`` arguments, removing an outdated Python-version check, and quoting a ``typing.cast()`` forward reference — are applied. The annotation rules are scoped to this recipe via the command line rather than the global ``[tool.ruff.lint]`` select, so the repo-wide ``check-format`` gate is unaffected (`#215 <https://github.com/crossbario/txaio/issues/215>`_)
+* Type-checking: fixed the 14 ``missing-union-attribute`` sites in ``src/txaio/`` and now enforce that ``ty`` rule in ``just check-typing`` instead of ignoring it (`#251 <https://github.com/crossbario/txaio/issues/251>`_)
+* ``just check-typing`` follows ``ty`` 0.0.100's renamed diagnostic rule names so the typing gate keeps passing as the checker evolves (`#250 <https://github.com/crossbario/txaio/issues/250>`_)
+* Fleet and CI maintenance for the coordinated release: materialize ``python-package`` aspect membership and apply the shared WAMP fleet aspect rollouts — ``python-package`` (#231, #234, #236, #238), Way-A (#244) and ``gh-actions`` (#257) — and bump the ``.cicd`` submodule to wamp-cicd ``4c2f9ac`` (#241), keeping ``.cicd`` / ``.ai`` pinned across the WAMP group
 
 26.6.1
 ------
