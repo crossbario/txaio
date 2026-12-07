@@ -227,8 +227,8 @@ jobs:
 
       - name: Create Python environment and install tools
         run: |
-          just create cpy311
-          just install-tools cpy311
+          just create cpy314
+          just install-tools cpy314
 
       # Build the full release fileset once (txaio is pure-Python: a single
       # universal wheel + source distribution). This is the canonical artifact
@@ -236,8 +236,8 @@ jobs:
       # is tested here is exactly what ships (chain-of-custody).
       - name: Build wheel and source distribution
         run: |
-          just build cpy311
-          just build-sourcedist cpy311
+          just build cpy314
+          just build-sourcedist cpy314
 
       - name: List built artifacts
         run: |

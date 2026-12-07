@@ -69,18 +69,18 @@ export UV_CACHE_DIR := './.uv-cache'
 VENV_DIR := './.venvs'
 
 # Define a justfile-local variable for our environments.
-ENVS := 'cpy314 cpy313 cpy312 cpy311 pypy311'
+ENVS := 'cpy315 cpy314 cpy313 cpy312 pypy312'
 
 # Internal helper to map Python version short name to full uv version
 _get-spec short_name:
     #!/usr/bin/env bash
     set -e
     case {{short_name}} in
-        cpy314)  echo "cpython-3.14";;  # cpython-3.14.0b3-linux-x86_64-gnu
+        cpy315)  echo "cpython-3.15";;  # cpython-3.15.2-linux-x86_64-gnu
+        cpy314)  echo "cpython-3.14";;  # cpython-3.14.0-linux-x86_64-gnu
         cpy313)  echo "cpython-3.13";;  # cpython-3.13.5-linux-x86_64-gnu
         cpy312)  echo "cpython-3.12";;  # cpython-3.12.11-linux-x86_64-gnu
-        cpy311)  echo "cpython-3.11";;  # cpython-3.11.13-linux-x86_64-gnu
-        pypy311) echo "pypy-3.11.15";;  # PyPy 7.3.23 = last pp73 ABI; pinned on purpose (PyPy 8.0 = new pp80 ABI)
+        pypy312) echo "pypy-3.12.15";;  # PyPy 8.0.1 = pp80 ABI; pin the exact release ("3.12.15" alone does NOT: 8.0 vs 8.1 = pp80 vs pp81)
         *)       echo "Unknown environment: {{short_name}}" >&2; exit 1;;
     esac
 
@@ -752,7 +752,7 @@ build venv="": (install-tools venv)
     ls -la dist/*.whl
 
 # Build wheels for all environments (pure Python - only needs one build)
-build-all: (build "cpy311")
+build-all: (build "cpy314")
     #!/usr/bin/env bash
     echo "==> Pure Python package: single universal wheel built."
     echo "==> Note: For native extension packages, this would build per-environment wheels."
