@@ -8,6 +8,17 @@ This document contains a reverse-chronological list of changes to txaio.
     For detailed release information including wheels and artifacts,
     see :doc:`releases`.
 
+26.12.1
+-------
+
+**Python Support**
+
+* Python 3.12 is now the minimum (``requires-python = ">=3.12"``): CPython 3.11 and PyPy 3.11 are dropped, and 26.11.1 is the last release that supports them; pip and uv on Python 3.11 resolve to it automatically (`#264 <https://github.com/crossbario/txaio/issues/264>`_)
+
+**Build & CI/CD**
+
+* Standardize the build and test matrix on CPython 3.12–3.15 and PyPy 3.12 (PyPy 8.0, ``pp80`` ABI), built and tested with uv and the pinned ``pypy-3.12.15``: add ``cpy315`` and ``pypy312`` and drop ``cpy311``/``pypy311`` (part of the fleet-wide runtime propagation, crossbario/autobahn-crossbar-fleet#37) (`#264 <https://github.com/crossbario/txaio/issues/264>`_)
+
 26.11.1
 -------
 

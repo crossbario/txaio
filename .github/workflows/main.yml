@@ -175,10 +175,63 @@ jobs:
           path: docs/_build/html/
           retention-days: 14
 
+  tests:
+    name: Tests (${{ matrix.env }})
+    needs: identifiers
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Full runtime matrix: CPython 3.12-3.15 + PyPy 3.12 (PyPy 8.0, pp80),
+        # exercising both the Twisted and asyncio backends via `just test`.
+        env: [cpy315, cpy314, cpy313, cpy312, pypy312]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Install Just
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -H "Authorization: Bearer $GITHUB_TOKEN" \
+            --proto '=https' --tlsv1.2 -sSf \
+            https://just.systems/install.sh | bash -s -- --to ~/bin
+          echo "$HOME/bin" >> $GITHUB_PATH
+
+      - name: Install uv (Astral)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          export GITHUB_TOKEN
+          curl -H "Authorization: Bearer $GITHUB_TOKEN" \
+               -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+      - name: Verify toolchain installation
+        run: |
+          just --version
+          uv --version
+
+      - name: Setup uv cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ env.UV_CACHE_DIR }}
+          key: uv-cache-ubuntu-tests-${{ matrix.env }}-${{
+            hashFiles('pyproject.toml') }}
+          restore-keys: |
+            uv-cache-ubuntu-tests-${{ matrix.env }}-
+
+      - name: Run test suite (Twisted + asyncio)
+        run: just test ${{ matrix.env }}
+
   build-package:
     name: Package Build
     runs-on: ubuntu-24.04
-    needs: [identifiers, quality-checks]
+    needs: [identifiers, quality-checks, tests]
 
     env:
       BASE_REPO: ${{ needs.identifiers.outputs.base_repo }}
@@ -227,8 +280,8 @@ jobs:
 
       - name: Create Python environment and install tools
         run: |
-          just create cpy311
-          just install-tools cpy311
+          just create cpy314
+          just install-tools cpy314
 
       # Build the full release fileset once (txaio is pure-Python: a single
       # universal wheel + source distribution). This is the canonical artifact
@@ -236,8 +289,8 @@ jobs:
       # is tested here is exactly what ships (chain-of-custody).
       - name: Build wheel and source distribution
         run: |
-          just build cpy311
-          just build-sourcedist cpy311
+          just build cpy314
+          just build-sourcedist cpy314
 
       - name: List built artifacts
         run: |
