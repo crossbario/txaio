@@ -5,6 +5,13 @@ This page provides links to release artifacts for each version of txaio.
 
 For detailed changelog entries, see :doc:`changelog`.
 
+26.12.1
+-------
+
+* `GitHub Release <https://github.com/crossbario/txaio/releases/tag/v26.12.1>`__
+* `PyPI Package <https://pypi.org/project/txaio/26.12.1/>`__
+* `Documentation <https://txaio.readthedocs.io/en/v26.12.1/>`__
+
 26.11.1
 -------
 
